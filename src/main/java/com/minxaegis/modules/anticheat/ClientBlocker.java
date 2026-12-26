@@ -64,7 +64,7 @@ public final class ClientBlocker implements Listener, PluginMessageListener, Sec
 
     @Override
     public void onDisable() {
-        Bukkit.getMessenger().unregisterIncomingPluginChannel(plugin, this);
+        Bukkit.getMessenger().unregisterIncomingPluginChannel(plugin);
     }
 
     @Override
