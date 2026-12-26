@@ -1,0 +1,24 @@
+name: MinxAegisPro
+version: '${project.version}'
+main: com.minxaegis.core.MinxAegisPro
+api-version: '1.21'
+author: MinxForge
+description: Zero-lag AI security, anti-cheat, anti-dupe, instant rollback, and admin bot suite.
+commands:
+  aegis:
+    description: Main MinxAegisPro security control command.
+    usage: /aegis <gui|bot|chat|scan|perf|alerts|bans|rollback|lockdown|reload>
+    aliases: [aegispro, map]
+permissions:
+  minxaegis.admin:
+    description: Full administrative control over MinxAegisPro.
+    default: op
+  minxaegis.alerts:
+    description: Receive real-time MinxAegisPro staff security alerts.
+    default: op
+  minxaegis.bypass:
+    description: Bypass anti-cheat movement and combat checks.
+    default: false
+  minxaegis.tamper.bypass:
+    description: Bypass TamperGuard plugin-list and command protections.
+    default: op
