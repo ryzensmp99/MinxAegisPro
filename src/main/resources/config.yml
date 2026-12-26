@@ -1,0 +1,109 @@
+# MinxAegisPro v4.1.0 Configuration
+# Designed for zero main-thread blocking and ultra-low TPS overhead.
+
+general:
+  lockdown: false
+  brand-name: "MinxAegisPro"
+  alert-prefix: "<gradient:#00f5d4:#00bbf9><bold>[Aegis]</bold></gradient> "
+  tamper-block-message: "<red>Unknown or restricted command. Security protected by MinxAegisPro.</red>"
+
+database:
+  # Supported: sqlite or h2
+  type: "sqlite"
+  sqlite-file: "minxaegis.db"
+  h2-file: "minxaegis_h2"
+  pool-size: 4
+  async-queue-capacity: 4096
+
+performance:
+  # Maximum chunks scanned per tick-budgeted patrol/lag cycle
+  chunk-scan-batch: 6
+  # Scan interval in ticks (10 ticks = 0.5 seconds)
+  chunk-scan-interval-ticks: 10
+  # Max violation cache entries
+  cache-max-entries: 5000
+
+modules:
+  movement-guard: true
+  combat-guard: true
+  anti-xray: true
+  stealth-heuristics: true
+  client-blocker: true
+  lag-machine-guard: true
+  dupe-guard: true
+  instant-rollback: true
+  aegis-bot: true
+  bot-chat-ai: true
+  tamper-guard: true
+  discord-bot: false
+
+anticheat:
+  # Fast 1-2 second violation decay & ban triggers
+  violation-expire-seconds: 45
+  ban-duration-hours: 168
+  permanent-on-severe-dupe-or-lag: true
+  movement:
+    max-speed-bps: 9.8
+    max-elytra-bps: 42.0
+    max-step-height: 0.65
+    max-packets-per-second: 26
+    ban-vl: 14
+  combat:
+    max-reach-blocks: 3.45
+    min-totem-ms: 85
+    min-crystal-ms: 55
+    ban-vl: 12
+  anti-xray:
+    min-stone-before-check: 40
+    max-valuable-ratio: 0.14
+    hidden-ore-ban-vl: 10
+    seedcracker-protection: true
+  stealth:
+    min-clicks-for-consistency: 18
+    max-cps: 22
+    ban-vl: 14
+  client-blocker:
+    blocked-brands:
+      - "wurst"
+      - "impact"
+      - "meteor"
+      - "aristois"
+      - "vape"
+      - "future"
+      - "inertia"
+      - "rusherhack"
+      - "liquidbounce"
+      - "doomsday"
+    blocked-channels:
+      - "wdl:init"
+      - "vape:auth"
+      - "meteor:client"
+
+antilag:
+  max-redstone-pulses-per-sec: 160
+  max-piston-events-per-sec: 55
+  max-entities-per-chunk: 55
+  max-inventory-clicks-500ms: 32
+  max-book-pages: 50
+  max-book-chars: 12000
+  rollback-radius: 10
+  ban-on-lag-or-dupe: true
+
+aibot:
+  name: "AegisBot"
+  visible-by-default: true
+  patrol-interval-ticks: 6
+  investigate-seconds: 10
+  chat-ai:
+    enabled: true
+    # Optional Cloudflare Worker / OpenAI-compatible HTTP endpoint (leave empty for ultra-fast local AI)
+    http-endpoint: ""
+    api-key: ""
+    model: "gpt-4o-mini"
+    timeout-ms: 2800
+
+discord:
+  enabled: false
+  token: ""
+  guild-id: ""
+  alert-channel-id: ""
